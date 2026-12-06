@@ -1,0 +1,1 @@
+from itertools import permutations as P;r=range(8);s=[p for p in P(r)if len({q+i for i,q in enumerate(p)})==len({q-i for i,q in enumerate(p)})==8];print('\n'.join('·'*q+'Q'+'·'*(7-q)for q in s[0])+f'\n{len(s)} solutions')
