@@ -1,1 +1,1 @@
-from itertools import permutations as P;r=range(8);s=[p for p in P(r)if len({q+i for i,q in enumerate(p)})==len({q-i for i,q in enumerate(p)})==8];print('\n'.join('·'*q+'Q'+'·'*(7-q)for q in s[0])+f'\n{len(s)} solutions')
+f=lambda c,z=0,i=0:f(c,z*z+c,i+1)if i<20 and abs(z)<=2 else i;print('\n'.join(''.join(' .:-=+*#%@'[min(9,f(complex(x/40-.5,y/20)))]for x in range(80))for y in range(-20,21)))
