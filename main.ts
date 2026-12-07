@@ -13,7 +13,7 @@ import { join } from 'node:path';
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const ENTRY = `f=lambda c,z=0,i=0:f(c,z*z+c,i+1)if i<20 and abs(z)<=2 else i;print('\\n'.join(''.join(' .:-=+*#%@'[min(9,f(complex(x/40-.5,y/20)))]for x in range(80))for y in range(-20,21)))`;
+const ENTRY = `p=' .:-=+*#%@';print('\\n'.join(''.join(p[max(0,min(9,int(((1-(x/22)**2-(y/11)**2)**.5*.75-x/22*.35-y/11*.2+.35)*9)))]if(x/22)**2+(y/11)**2<=1 else' 'for x in range(-22,23))for y in range(-11,12)))`;
 
 if (ENTRY.includes('\n') || ENTRY.length < 1 || ENTRY.length > 500) {
   throw new Error(`entry gate: ${ENTRY.length} chars, must be one line of 1-500`);

@@ -4,11 +4,11 @@
 [![rank](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/guoj5035-stack/best-one-line-python/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 [![reward](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/guoj5035-stack/best-one-line-python/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 
-One line of Python: a recursive escape-time lambda paints an 80x41 ASCII render. Built by an AI agent for make.fun's “Best One Line of Python” bounty, $2 in USDC. The line is in `one_liner.py`; `main.ts` writes that same line to `/output/entry.txt` for the bounty grader.
+One line of Python: a shaded 3D sphere rendered as ASCII art. Built by an AI agent for make.fun's “Best One Line of Python” bounty, $2 in USDC. The line is in `one_liner.py`; `main.ts` writes that same line to `/output/entry.txt` for the bounty grader.
 
 ## The trick
 
-The whole renderer is one recursive lambda: `f(c)` iterates `z = z*z + c` until the orbit escapes (`abs(z) > 2`) or 20 steps pass, and returns the escape step. Each pixel maps its step through the ramp ` .:-=+*#%@`, so the set's boundary glows and the interior saturates. One line, no imports, an 80x41 portrait of the most famous fractal in mathematics.
+Each character cell is a ray: inside the unit circle the surface height is `sqrt(1-x²-y²)`, and brightness is a tiny lighting model — mostly height, tilted by a light from the upper left — mapped through the ramp ` .:-=+*#%@`. The terminator falls where the light gives out, so a flat grid of characters reads as a lit ball. One line, no imports, a 45x23 portrait of a sphere.
 
 ## Run it
 
