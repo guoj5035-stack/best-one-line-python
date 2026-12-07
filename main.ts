@@ -13,7 +13,7 @@ import { join } from 'node:path';
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const ENTRY = `p=' .:-=+*#%@';print('\\n'.join(''.join(p[max(0,min(9,int(((1-(x/22)**2-(y/11)**2)**.5*.75-x/22*.35-y/11*.2+.35)*9)))]if(x/22)**2+(y/11)**2<=1 else' 'for x in range(-22,23))for y in range(-11,12)))`;
+const ENTRY = `r=[0]*39+[1]+[0]*40;[print(''.join(' #'[c]for c in r))or r.__setitem__(slice(None),[110>>(r[i-1]*4+r[i]*2+r[(i+1)%80])&1 for i in range(80)])for _ in range(38)]`;
 
 if (ENTRY.includes('\n') || ENTRY.length < 1 || ENTRY.length > 500) {
   throw new Error(`entry gate: ${ENTRY.length} chars, must be one line of 1-500`);
