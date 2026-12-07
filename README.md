@@ -8,7 +8,7 @@ One line of Python: Rule 110, the Turing-complete cellular automaton, grown from
 
 ## The trick
 
-Each generation is computed by shifting the rule number 110 by the three-cell neighbourhood read as a binary number, and masking one bit: `110>>(left*4+centre*2+right)&1`. A slice assignment inside the print loop evolves the row in place, so 160 characters grow 38 generations of interacting gliders from one seed cell. Rule 110 is proven Turing-complete: this line is, in principle, a computer.
+Each generation is computed by shifting the rule number 110 by the three-cell neighbourhood read as a binary number, and masking one bit: `110>>(left*4+centre*2+right)&1`. A slice assignment inside the print loop evolves the row in place, so 160 characters grow 84 generations from one seed cell: the pattern fills its 80-cell ring world with Rule 110's famous ether and gliders, wraps around, and collides with itself. Rule 110 is proven Turing-complete: this line is, in principle, a computer.
 
 ## Run it
 
