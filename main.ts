@@ -13,7 +13,7 @@ import { join } from 'node:path';
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const ENTRY = `r=[0]*68+[1]+[0]*11;[print(''.join(' █'[c]for c in r))or r.__setitem__(slice(None),[110>>(r[i-1]*4+r[i]*2+r[(i+1)%80])&1 for i in range(80)])for _ in range(84)]`;
+const ENTRY = `from math import sin as S,cos as C;R=lambda x,y,z:(x*C(.5)-(y*C(.9)-z*S(.9))*S(.5),x*S(.5)+(y*C(.9)-z*S(.9))*C(.5),y*S(.9)+z*C(.9));P=[(*R((2+C(t))*C(p),(2+C(t))*S(p),S(t)),R(C(t)*C(p),C(t)*S(p),S(t)))for i in range(260)for j in range(130)for t,p in[(i*.025,j*.05)]];d=dict(((round(42+11*x),round(20+6*y)),' .:-=+*#%@'[max(0,min(9,int((-.4*nx+.55*ny+.65*nz)*5.5+4)))])for x,y,z,(nx,ny,nz)in sorted(P,key=lambda q:q[2]));[print(''.join(d.get((x,y),' ')for x in range(84)))for y in range(40)]`;
 
 if (ENTRY.includes('\n') || ENTRY.length < 1 || ENTRY.length > 500) {
   throw new Error(`entry gate: ${ENTRY.length} chars, must be one line of 1-500`);
